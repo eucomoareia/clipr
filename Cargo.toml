@@ -1,0 +1,24 @@
+[package]
+name = "clipr"
+version = "0.3.0"
+edition = "2021"
+description = "ShadowPlay-style game replay for GNOME with NVENC"
+license = "MIT"
+
+[dependencies]
+libc = "0.2"
+eframe = { version = "0.36", features = ["glow"] }
+egui = "0.36"
+pipewire = { version = "0.10.1", features = ["v1_2_0"] }
+zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }
+ffmpeg-sys-next = { version = "9.1.1", default-features = false, features = ["avcodec", "avformat"] }
+khronos-egl = { version = "6.0.0", features = ["dynamic"] }
+glow = "0.17"
+libloading = "0.9.1"
+png = "0.18.1"
+serde_json = "1"
+log = "0.4"
+
+[profile.release]
+strip = true
+lto = "thin"
